@@ -35,23 +35,17 @@ namespace Termo
             SetButtonBorderRadius(button60, 15);
 
             termo = new TermoLib.Termo();
-            MessageBox.Show(termo.DrawedWord);
         }
 
         private void LoadKeyBoardButtonList()
         {
             var allowCharacterString = allowedCharacters.Select(c => c.ToString()).ToHashSet();
 
-            foreach (var component in this.Controls)
+            foreach(Button keyboardBtn in keyboardGroupBox.Controls)
             {
-                if (component is Button)
+                if (allowCharacterString.Contains(keyboardBtn.Text))
                 {
-                    var keyboardButton = (Button)component;
-
-                    if (allowCharacterString.Contains(keyboardButton.Text))
-                    {
-                        keyboardButtons.Add(keyboardButton.Text[0], keyboardButton);
-                    }
+                    keyboardButtons.Add(keyboardBtn.Text[0], keyboardBtn);
                 }
             }
         }
@@ -103,7 +97,7 @@ namespace Termo
 
         private void LoadAllowedCharactersSet()
         {
-            for (int i = (int)Keys.A; i < (int)Keys.Z; i++)
+            for (int i = (int)Keys.A; i <= (int)Keys.Z; i++)
             {
                 allowedCharacters.Add((Keys)i);
             }
